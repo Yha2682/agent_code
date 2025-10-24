@@ -65,6 +65,7 @@ build/
 .env.development
 .env.test
 .env.production
+.envs
 
 # 其他开发文件
 *.bak
