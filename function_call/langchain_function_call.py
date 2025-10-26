@@ -1,15 +1,20 @@
 from os import getenv
 
-from langchain.agents import create_tool_calling_agent, AgentExecutor,tool
+from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
+from langchain.agents import AgentExecutor, tool, create_tool_calling_agent
 from langchain_openai import ChatOpenAI
 
+load_dotenv()
+
 llm = ChatOpenAI(
-    model=getenv("MODULE_NAME"),
+    model=getenv("MODEL_NAME"),
     api_key=getenv("DASHSCOPE_API_KEY"),
     base_url=getenv("BASE_URL")
 
 )
+
+
 # 先写两个方法
 @tool
 def get_weather(city: str) -> str:
